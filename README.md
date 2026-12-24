@@ -2,6 +2,10 @@
 
 A directory of optional, native plugins for the [Conch AI shell](https://github.com/detournement/conch). Each plugin includes its source, permissions and configuration example. You don't need either plugin to use Conch.
 
+**[Submit a plugin](CONTRIBUTING.md)** · [Open a pull request](https://github.com/detournement/conch-plugins/compare) · [Browse source](plugins)
+
+Search the reviewed directory from Conch v1.1.1 or later with `conch plugin browse` or `/plugin browse`. For example, `conch plugin browse listings` searches descriptions as well as names. The displayed inspection commands use a fixed commit. Browsing does not install or enable anything.
+
 | Plugin | What it adds | Requirements |
 | --- | --- | --- |
 | [Works (Capitol)](plugins/works) | `/capitol` to inspect and supervise runs; `/compile` to draft a workflow for review. Includes workflow, documentation and frontend skills. | [Capitol gateway, org and agent](plugins/works/config.example). Admin actions require separate opt-in. |
@@ -62,6 +66,8 @@ conch plugin update "ebay@$directory" --trust
 To return to a previous snapshot, use `conch plugin rollback NAME --trust` if the plugin's contents changed. Keep the pair together: disable eBay before changing Works and restore matching sources before enabling eBay. To remove both, disable and uninstall eBay before Works. Uninstalling does not erase settings or credentials. Restart Conch and the daemon after changes.
 
 ## Contribute
+
+Contributions are welcome by pull request only. Read [the submission and review guide](CONTRIBUTING.md). The catalog check and maintainer approval are required before merge. Passing CI or appearing in this directory does not sandbox a plugin.
 
 Add a self-contained `plugins/<name>/` directory and an entry in [the marketplace index](.claude-plugin/marketplace.json). Include a `conch-plugin.json` manifest, declare permissions, capabilities and dependencies, and provide an example with no secrets. Keep registration free of side effects. Preserve upstream notices when distributing code.
 

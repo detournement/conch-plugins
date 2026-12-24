@@ -43,8 +43,21 @@ def validate():
         require(row['source'] == f'./plugins/{name}', f'{name}: unexpected source')
         directory = plugins / name
         spec = read(directory / 'conch-plugin.json')
+        require(row.keys() <= {'name', 'source', 'description', 'version', 'category', 'dependencies'},
+                f'{name}: unsupported directory fields')
         for key in ('name', 'description', 'version'):
-            require(spec[key] and spec[key] == row[key], f'{name}: mismatched {key}')
+            require(isinstance(spec[key], str) and spec[key].strip() and spec[key].isprintable()
+                    and spec[key] == row[key], f'{name}: invalid or mismatched {key}')
+        if 'category' in row:
+            require(isinstance(row['category'], str) and row['category'].isprintable(), f'{name}: invalid category')
+        for record, key in [(row, 'dependencies'), (spec, 'permissions'), (spec, 'requires'), (spec, 'provides'),
+                            (spec, 'supervises')]:
+            values = record.get(key, [])
+            require(isinstance(values, list) and all(isinstance(v, str) and v.strip() and v.isprintable()
+                                                    for v in values), f'{name}: invalid {key}')
+            if key in ('requires', 'provides'):
+                require(all(re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.:/-]*@[1-9][0-9]*', v) for v in values),
+                        f'{name}: capabilities need a version')
         require(type(spec['api']) is int and spec['api'] == 1, f'{name}: unsupported API')
         require(spec['permissions'] and (directory / 'config.example').is_file(), f'{name}: disclose access and setup')
         require(spec['native'] == 'plugin.py' and (directory / 'plugin.py').is_file(), f'{name}: missing entry point')
