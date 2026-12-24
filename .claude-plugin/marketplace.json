@@ -1,0 +1,21 @@
+{
+  "name": "conch-plugins",
+  "owner": {"name": "detournement"},
+  "plugins": [
+    {
+      "name": "works",
+      "source": "./plugins/works",
+      "version": "1.0.0",
+      "description": "Capitol workflows, Architecture Cards and run supervision",
+      "category": "automation"
+    },
+    {
+      "name": "ebay",
+      "source": "./plugins/ebay",
+      "version": "1.0.0",
+      "description": "Draft eBay listings and approve publication through Works",
+      "category": "commerce",
+      "dependencies": ["works"]
+    }
+  ]
+}
